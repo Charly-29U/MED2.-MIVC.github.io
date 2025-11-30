@@ -1,0 +1,1278 @@
+/* Reset y Variables */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-blue: #2563eb;
+    --secondary-blue: #3b82f6;
+    --light-blue: #dbeafe;
+    --dark-blue: #1e40af;
+    --white: #ffffff;
+    --gray-light: #f3f4f6;
+    --gray-medium: #9ca3af;
+    --gray-dark: #4b5563;
+    --success: #10b981;
+    --error: #ef4444;
+    --warning: #f59e0b;
+    --border-radius: 12px;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--gray-dark);
+    background-color: var(--gray-light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+    color: var(--white);
+    padding: 1.5rem 0;
+    box-shadow: var(--shadow);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Main Content */
+main {
+    min-height: calc(100vh - 200px);
+    padding: 2rem 0;
+}
+
+/* Breadcrumb / Indicador de ubicación */
+.breadcrumb {
+    background: var(--white);
+    padding: 1rem 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.breadcrumb a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.breadcrumb a:hover {
+    color: var(--dark-blue);
+    text-decoration: underline;
+}
+
+.breadcrumb-separator {
+    color: var(--gray-medium);
+    margin: 0 0.25rem;
+}
+
+.breadcrumb-current {
+    color: var(--gray-dark);
+    font-weight: 600;
+}
+
+/* Indicador de sección activa en navegación */
+nav a.active,
+nav a[href*="contenido-medico"]:not([href*="index"]),
+nav a[href*="casos-clinicos"]:not([href*="index"]),
+nav a[href*="chatbot"]:not([href*="index"]),
+nav a[href*="examenes"]:not([href*="index"]) {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+}
+
+.module {
+    display: none;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.module.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Welcome Section */
+.welcome-section {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.welcome-section h2 {
+    color: var(--primary-blue);
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--gray-medium);
+    margin-bottom: 3rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.feature-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-blue);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn-secondary {
+    background-color: var(--gray-medium);
+    color: var(--white);
+}
+
+.btn-secondary:hover {
+    background-color: var(--gray-dark);
+}
+
+.btn-back {
+    background: none;
+    border: none;
+    color: var(--primary-blue);
+    cursor: pointer;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+}
+
+.btn-back:hover {
+    text-decoration: underline;
+}
+
+/* Casos Clínicos */
+.casos-container {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.casos-selector {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.casos-selector label {
+    font-weight: 600;
+    color: var(--gray-dark);
+}
+
+.casos-selector select {
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    min-width: 200px;
+}
+
+.caso-actual {
+    margin-top: 2rem;
+}
+
+.caso-header {
+    background: var(--light-blue);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 1.5rem;
+}
+
+.caso-header h3 {
+    color: var(--primary-blue);
+    margin-bottom: 0.5rem;
+}
+
+.sintomas-list {
+    list-style: none;
+    margin: 1rem 0;
+}
+
+.sintomas-list li {
+    padding: 0.5rem;
+    background: var(--gray-light);
+    margin: 0.5rem 0;
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary-blue);
+}
+
+.acciones-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.accion-btn {
+    padding: 1rem;
+    background: var(--white);
+    border: 2px solid var(--primary-blue);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+.accion-btn:hover {
+    background: var(--light-blue);
+    transform: translateX(5px);
+}
+
+.accion-btn.selected {
+    background: var(--primary-blue);
+    color: var(--white);
+}
+
+.feedback {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    display: none;
+}
+
+.feedback.show {
+    display: block;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feedback.correct {
+    background: #d1fae5;
+    border-left: 4px solid var(--success);
+    color: #065f46;
+}
+
+.feedback.incorrect {
+    background: #fee2e2;
+    border-left: 4px solid var(--error);
+    color: #991b1b;
+}
+
+.diagnostico-final {
+    background: var(--light-blue);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-top: 2rem;
+    display: none;
+}
+
+.diagnostico-final.show {
+    display: block;
+}
+
+.placeholder {
+    text-align: center;
+    color: var(--gray-medium);
+    padding: 3rem;
+    font-size: 1.2rem;
+}
+
+/* Contenido Médico */
+.contenido-container {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.temas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.tema-card {
+    background: var(--gray-light);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.tema-card:hover {
+    border-color: var(--primary-blue);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.tema-card h3 {
+    color: var(--primary-blue);
+    margin-bottom: 0.5rem;
+}
+
+/* TARJETAS MÉDICAS CON IMÁGENES Y TEORÍA */
+.temas-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.card-medica {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.card-medica:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-blue);
+}
+
+.card-imagen {
+    width: 100%;
+    height: 220px;
+    background: linear-gradient(135deg, var(--light-blue), #e0e7ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.card-imagen svg {
+    width: 100%;
+    height: 100%;
+    max-width: 200px;
+    max-height: 200px;
+}
+
+.card-contenido {
+    padding: 1.5rem;
+}
+
+.card-contenido h3 {
+    color: var(--primary-blue);
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-descripcion {
+    color: var(--gray-medium);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.btn-leer-mas {
+    background: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    width: 100%;
+    font-size: 0.95rem;
+}
+
+.btn-leer-mas:hover {
+    background: var(--dark-blue);
+    transform: translateY(-2px);
+}
+
+.card-teoria {
+    padding: 2rem;
+    background: var(--gray-light);
+    border-top: 3px solid var(--primary-blue);
+    max-height: 600px;
+    overflow-y: auto;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 600px;
+    }
+}
+
+.card-teoria h3 {
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.card-teoria p {
+    color: var(--gray-dark);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.card-teoria h4 {
+    color: var(--dark-blue);
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+}
+
+.card-teoria ul {
+    list-style-position: inside;
+    margin-left: 1rem;
+}
+
+.card-teoria li {
+    margin-bottom: 0.75rem;
+    color: var(--gray-dark);
+    line-height: 1.6;
+}
+
+.btn-cerrar {
+    background: var(--error);
+    color: var(--white);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1rem;
+    transition: all 0.3s;
+    float: right;
+}
+
+.btn-cerrar:hover {
+    background: #c0392b;
+    transform: rotate(90deg);
+}
+
+.tema-detalle {
+    margin-top: 2rem;
+}
+
+.tema-contenido {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+}
+
+.tema-contenido img {
+    max-width: 100%;
+    border-radius: var(--border-radius);
+    margin: 1rem 0;
+}
+
+.mini-quiz {
+    background: var(--light-blue);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin: 2rem 0;
+}
+
+.mini-quiz h4 {
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+}
+
+.quiz-option {
+    padding: 0.75rem;
+    margin: 0.5rem 0;
+    background: var(--white);
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.quiz-option:hover {
+    border-color: var(--primary-blue);
+}
+
+.quiz-option.selected {
+    background: var(--primary-blue);
+    color: var(--white);
+    border-color: var(--primary-blue);
+}
+
+.quiz-result {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    display: none;
+}
+
+.quiz-result.show {
+    display: block;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Chatbot */
+.chatbot-container {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.chatbot-mode-selector {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+}
+
+.mode-btn {
+    padding: 0.75rem 2rem;
+    border: 2px solid var(--primary-blue);
+    background: var(--white);
+    color: var(--primary-blue);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.mode-btn.active {
+    background: var(--primary-blue);
+    color: var(--white);
+}
+
+.mode-btn:hover {
+    background: var(--light-blue);
+}
+
+.chat-window {
+    height: 400px;
+    overflow-y: auto;
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    background: var(--gray-light);
+    margin-bottom: 1rem;
+}
+
+.chat-message {
+    margin-bottom: 1rem;
+    animation: messageSlide 0.3s ease-out;
+}
+
+@keyframes messageSlide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bot-message {
+    background: var(--white);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    max-width: 80%;
+    border-left: 4px solid var(--primary-blue);
+}
+
+.user-message {
+    background: var(--primary-blue);
+    color: var(--white);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    max-width: 80%;
+    margin-left: auto;
+    text-align: right;
+}
+
+.typing-indicator {
+    display: inline-block;
+}
+
+.typing-indicator span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gray-medium);
+    margin: 0 2px;
+    animation: typing 1.4s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-10px);
+    }
+}
+
+.chat-input-container {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.btn-audio {
+    padding: 0.75rem 1rem;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+    min-width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-audio:hover {
+    background: #1e40af;
+    transform: scale(1.05);
+}
+
+.btn-audio:active {
+    transform: scale(0.95);
+}
+
+#audio-status {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: #f0f9ff;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+#chat-input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+}
+
+#chat-input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+}
+
+#send-btn {
+    padding: 0.75rem 2rem;
+}
+
+.loading {
+    background: var(--light-blue);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary-blue);
+    font-style: italic;
+    color: var(--gray-dark);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.btn-voice {
+    margin: 10px;
+    padding: 8px 15px;
+    background: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+}
+
+.btn-voice:hover {
+    background: var(--dark-blue);
+}
+
+/* Exámenes */
+.examenes-container {
+    padding: 30px;
+    background: #F5F7FA; /* gris clínico suave - igual que casos-clínicos */
+    border-left: 6px solid #2F80ED; /* azul clínico */
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    margin-top: 20px;
+}
+
+.examen-selector {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.examen-selector label {
+    font-weight: 600;
+    color: #2F80ED; /* azul médico */
+    font-size: 16px;
+}
+
+.examen-selector select {
+    padding: 12px 16px;
+    border: 2px solid #d0d7e2;
+    border-radius: 10px;
+    font-size: 15px;
+    min-width: 200px;
+    background: white;
+    color: #333;
+    transition: 0.3s ease;
+}
+
+.examen-selector select:focus {
+    border-color: #2F80ED;
+    box-shadow: 0 0 8px rgba(47,128,237,0.25);
+    outline: none;
+}
+
+.examen-actual {
+    margin-top: 2rem;
+    padding: 30px;
+    background: #F5F7FA;
+    border-left: 6px solid #2F80ED;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.examen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1rem 1.5rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.pregunta-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 14px;
+    margin-bottom: 2rem;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    border-left: 6px solid #9B51E0; /* morado suave - igual que preguntas en casos-clínicos */
+}
+
+.pregunta-imagen {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    min-height: 200px;
+    border-radius: 10px;
+    margin: 1.5rem auto;
+    display: block;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    object-fit: cover;
+    background: #f0f0f0;
+    border: 2px solid #E8F4FF;
+}
+
+.pregunta-text {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #333; /* igual que casos-clínicos */
+}
+
+.opciones-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.opcion-item {
+    padding: 12px 16px;
+    margin: 0.75rem 0;
+    background: white;
+    border: 2px solid #d0d7e2;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-size: 15px;
+    color: #333;
+}
+
+.opcion-item:hover {
+    border-color: #2F80ED;
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(47,128,237,0.15);
+}
+
+.opcion-item.selected {
+    background: #E8F4FF; /* azul muy suave */
+    border-color: #2F80ED;
+    border-left: 4px solid #2F80ED;
+}
+
+.examen-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.examen-navigation button {
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.examen-navigation .btn-primary {
+    background: #2F80ED;
+    color: white;
+}
+
+.examen-navigation .btn-primary:hover {
+    background: #1C63C5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.examen-navigation .btn-secondary {
+    background: white;
+    color: #2F80ED;
+    border: 2px solid #2F80ED;
+}
+
+.examen-navigation .btn-secondary:hover {
+    background: #E8F4FF;
+}
+
+.resultados-examen {
+    background: white;
+    padding: 2rem;
+    border-radius: 14px;
+    margin-top: 2rem;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    border-left: 6px solid #2F80ED;
+}
+
+.resultado-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.resultado-score {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary-blue);
+    margin: 1rem 0;
+}
+
+.resultado-detalle {
+    margin-top: 2rem;
+}
+
+.pregunta-resultado {
+    padding: 1rem;
+    margin: 1rem 0;
+    border-radius: var(--border-radius);
+    border-left: 4px solid;
+}
+
+.pregunta-resultado.correcta {
+    background: #d1fae5;
+    border-color: var(--success);
+}
+
+.pregunta-resultado.incorrecta {
+    background: #fee2e2;
+    border-color: var(--error);
+}
+
+.explicacion {
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    font-style: italic;
+}
+
+/* Footer */
+footer {
+    background: var(--gray-dark);
+    color: var(--white);
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 3rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        justify-content: center;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .casos-selector,
+    .examen-selector {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .casos-selector select,
+    .examen-selector select {
+        width: 100%;
+    }
+}
+.btn-audio, .btn-voice {
+  padding: 8px 15px;
+  margin-top: 8px;
+  margin-right: 5px;
+  font-size: 15px;
+  border-radius: 10px;
+  background-color: #343a40;
+  color: white;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-audio:hover, .btn-voice:hover {
+  background-color: #495057;
+}
+/* ============================================
+   ESTILO MÉDICO PARA EL MÓDULO DE CASO CLÍNICO
+   ============================================ */
+
+.caso-actual {
+    padding: 30px;
+    background: #F5F7FA; /* gris clínico suave */
+    border-left: 6px solid #2F80ED; /* azul clínico */
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    margin-top: 20px;
+}
+
+.caso-titulo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2F80ED; /* azul médico */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.caso-titulo i {
+    color: #9B51E0; /* morado salud/neuro */
+}
+
+/* Texto del caso */
+.caso-descripcion {
+    font-size: 16px;
+    color: #444;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+/* Título de preguntas */
+.preguntas-titulo {
+    margin-top: 18px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #9B51E0; /* morado suave */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Pregunta */
+.pregunta-texto {
+    font-size: 17px;
+    color: #333;
+    margin-top: 12px;
+    margin-bottom: 10px;
+}
+
+/* Input de respuesta */
+.respuesta-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #d0d7e2;
+    background: white;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.respuesta-input:focus {
+    border-color: #2F80ED;
+    box-shadow: 0 0 8px rgba(47,128,237,0.25);
+    outline: none;
+}
+
+/* Botón Evaluar */
+.respuesta-area {
+    margin: 1.5rem 0;
+}
+
+.boton-responder {
+    background: #2F80ED; /* azul clínico */
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 1rem;
+    width: 100%;
+    transition: 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.boton-responder:hover {
+    background: #1C63C5; /* azul más oscuro */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* Resultado */
+.resultado-caso {
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 16px;
+    background: #E8F4FF; /* azul muy suave */
+    border-left: 5px solid #2F80ED;
+}
+
+/* Correcto e incorrecto */
+.correcto {
+    color: #27AE60; /* verde salud */
+    font-weight: 700;
+}
+
+.incorrecto {
+    color: #E74C3C; /* rojo clínico */
+    font-weight: 700;
+}
+
+/*examenes */
+.retro {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.retro.correcto {
+    background: #d4edda;
+    color: #155724;
+    border-left: 5px solid #28a745;
+}
+
+.retro.incorrecto {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 5px solid #dc3545;
+}
+/* ================================
+   ESTILO GENERAL DEL MÓDULO DE EXÁMENES
+   (Igual que casos-clínicos)
+================================ */
+#examenes {
+    font-family: "Segoe UI", Roboto, sans-serif;
+    color: #333;
+}
+
+#examenes h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2F80ED;
+    margin-bottom: 20px;
+}
+
+#examen-tiempo {
+    color: #E74C3C;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+/* ================================
+   RESULTADOS
+================================ */
+.resultados-examen h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #58a6ff;
+}
+
+#resultados-contenido {
+    font-size: 18px;
+    background: #0d1117;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #21262d;
+}
+
+/* Animación */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ocultar elementos */
+.hidden { display:none !important; }
+
+

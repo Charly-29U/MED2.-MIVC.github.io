@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Médico - Plataforma Educativa Médica</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ===================== HEADER / NAVEGACIÓN ===================== -->
+    <header>
+        <div class="container">
+            <h1>🏥 Plataforma Educativa Médica</h1>
+
+            <!-- Menú principal de navegación -->
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="casos-clinicos.html">Casos Clínicos</a></li>
+                    <li><a href="contenido-medico.html">Contenido Médico</a></li>
+                    <li><a href="chatbot.html">Chatbot Médico</a></li>
+                    <li><a href="examenes.html">Exámenes</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+    <main class="container">
+        <!-- Breadcrumb / Indicador de ubicación -->
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span class="breadcrumb-separator">›</span>
+            <span class="breadcrumb-current">Chatbot Médico</span>
+        </div>
+
+        <section id="chatbot" class="module active">
+            <h2>Chatbot Médico Educativo</h2>
+
+            <div class="chatbot-container">
+                <!-- Selector de modo del chatbot -->
+                <div class="chatbot-mode-selector">
+                    <button class="mode-btn active" data-mode="paciente">Modo Paciente</button>
+                    <button class="mode-btn" data-mode="estudiante">Modo Estudiante</button>
+                </div>
+
+                <!-- Ventana del chat -->
+                <div class="chat-window" id="chat-window">
+                    <div class="chat-message bot-message">
+                        <p>Hola! Soy Joel, tu guía estudiantil. ¿En qué puedo ayudarte hoy?</p>
+                    </div>
+                </div>
+
+                <!-- Entrada de texto del usuario -->
+                <div class="chat-input-container">
+                    <button id="audio-btn" class="btn-audio" title="Grabar audio">
+                        🎤
+                    </button>
+                    <input type="text" id="chat-input" placeholder="Escribe tu pregunta o graba un audio..." />
+                    <button id="send-btn">Enviar</button>
+                </div>
+                <div id="audio-status" style="display: none; padding: 0.5rem; text-align: center; color: #2563eb; font-size: 0.9rem;"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Plataforma Educativa Médica. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ===================== ARCHIVOS JS ===================== -->
+    <script src="js/navigation.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
+

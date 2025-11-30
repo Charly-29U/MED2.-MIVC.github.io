@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Exámenes - Plataforma Educativa Médica</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ===================== HEADER / NAVEGACIÓN ===================== -->
+    <header>
+        <div class="container">
+            <h1>🏥 Plataforma Educativa Médica</h1>
+
+            <!-- Menú principal de navegación -->
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="casos-clinicos.html">Casos Clínicos</a></li>
+                    <li><a href="contenido-medico.html">Contenido Médico</a></li>
+                    <li><a href="chatbot.html">Chatbot Médico</a></li>
+                    <li><a href="examenes.html">Exámenes</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+    <main class="container">
+        <!-- Breadcrumb / Indicador de ubicación -->
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span class="breadcrumb-separator">›</span>
+            <span class="breadcrumb-current">Exámenes</span>
+        </div>
+
+        <section id="examenes" class="module active">
+    <h2>Módulo de Exámenes</h2>
+
+    <div class="examenes-container">
+
+        <!-- =============================
+             SELECTOR DE ESPECIALIDAD Y MODO
+        ============================== -->
+        <div class="examen-selector">
+
+            <label for="examen-especialidad">Especialidad:</label>
+            <select id="examen-especialidad">
+                <option value="">-- Selecciona --</option>
+
+                <!-- -------- Anatomía -------- -->
+                <optgroup label="Anatomía">
+                    <option value="sistema_oseo">Sistema óseo</option>
+                    <option value="sistema_articular">Sistema articular</option>
+                    <option value="sistema_muscular">Sistema muscular</option>
+                </optgroup>
+
+                <!-- -------- Fisiología -------- -->
+                <optgroup label="Fisiología">
+                    <option value="placa_neuromuscular">Placa neuromuscular</option>
+                    <option value="sentidos">Sentidos</option>
+                    <option value="motoneuronas">Motoneuronas sup/inf</option>
+                    <option value="cerebelo">Cerebelo</option>
+                    <option value="ganglios_basales">Ganglios basales</option>
+                    <option value="actividad_electrica">Actividad eléctrica</option>
+                </optgroup>
+
+                <!-- -------- Embriología -------- -->
+                <optgroup label="Embriología">
+                    <option value="anexos_embrionarios">Anexos embrionarios</option>
+                    <option value="ecologia_fetal">Ecología fetal</option>
+                </optgroup>
+
+                <!-- -------- Histología -------- -->
+                <optgroup label="Histología">
+                    <option value="muscular_tipos">Tipos de músculo</option>
+                    <option value="biologia_molecular_histo">Biología molecular</option>
+                    <option value="polimorfismo">Polimorfismo</option>
+                    <option value="patologia">Patología</option>
+                </optgroup>
+
+                <!-- -------- Biología Molecular -------- -->
+                <optgroup label="Biología Molecular">
+                    <option value="polimorfismo_adn">Polimorfismo de ADN</option>
+                    <option value="huella_genetica">Huella genética</option>
+                    <option value="forense">Aplicaciones forenses</option>
+                    <option value="diagnostico_prenatal">Diagnóstico prenatal no invasivo</option>
+                    <option value="tecnicas_hibridacion">Técnicas de hibridación</option>
+                    <option value="vacunas">Vacunas</option>
+                    <option value="anticuerpos">Anticuerpos mono/policlonales</option>
+                    <option value="phage_display">Phage Display</option>
+                    <option value="tipos_rna">Tipos de RNA</option>
+                    <option value="silenciamiento_genetico">Silenciamiento génico</option>
+                    <option value="microARN">Regulación por microARN</option>
+                    <option value="aptameros">Aptámeros</option>
+                    <option value="crispr">CRISPR</option>
+                </optgroup>
+
+            </select>
+
+            <label for="examen-mode">Modo:</label>
+            <select id="examen-mode">
+                <option value="practica">Práctica (Visual)</option>
+                <option value="examen">Examen (Teórico)</option>
+            </select>
+
+            <button class="btn-primary" id="iniciar-examen-btn">Iniciar</button>
+        </div>
+
+        <!-- =============================
+             EXAMEN EN PROGRESO
+        ============================== -->
+        <div id="examen-actual" class="examen-actual hidden">
+
+            <!-- Cabecera superior -->
+            <div class="examen-header">
+                <span id="pregunta-numero">Pregunta 1 de 10</span>
+                <span id="examen-tiempo" class="hidden"></span>
+            </div>
+
+            <!-- Pregunta actual -->
+            <div id="pregunta-container"></div>
+
+            <!-- Retroalimentación -->
+            <div id="retroalimentacion" class="retro hidden"></div>
+
+            <!-- Navegación -->
+            <div class="examen-navigation">
+                <button class="btn-secondary" id="anterior-btn">Anterior</button>
+                <button class="btn-primary" id="siguiente-btn">Siguiente</button>
+                <button class="btn-primary" id="finalizar-btn" style="display:none;">Finalizar</button>
+            </div>
+        </div>
+
+        <!-- =============================
+             RESULTADOS
+        ============================== -->
+        <div id="resultados-examen" class="resultados-examen hidden">
+            <h3>Resultados del Examen</h3>
+            <div id="resultados-contenido"></div>
+        </div>
+
+        </div>
+    </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Plataforma Educativa Médica. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ===================== ARCHIVOS JS ===================== -->
+    <script src="js/navigation.js"></script>
+    <script src="js/examenes.js"></script>
+</body>
+</html>

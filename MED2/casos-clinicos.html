@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casos Clínicos - Plataforma Educativa Médica</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ===================== HEADER / NAVEGACIÓN ===================== -->
+    <header>
+        <div class="container">
+            <h1>🏥 Plataforma Educativa Médica</h1>
+
+            <!-- Menú principal de navegación -->
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="casos-clinicos.html">Casos Clínicos</a></li>
+                    <li><a href="contenido-medico.html">Contenido Médico</a></li>
+                    <li><a href="chatbot.html">Chatbot Médico</a></li>
+                    <li><a href="examenes.html">Exámenes</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+    <main class="container">
+        <!-- Breadcrumb / Indicador de ubicación -->
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span class="breadcrumb-separator">›</span>
+            <span class="breadcrumb-current">Casos Clínicos</span>
+        </div>
+
+        <section id="casos-clinicos" class="module active">
+            <h2>Casos Clínicos Interactivos</h2>
+
+            <div class="casos-container">
+                <!-- Selector de especialidad y nivel -->
+                <div class="casos-selector">
+                    <label for="especialidad-select">Selecciona una especialidad:</label>
+                    <select id="especialidad-select">
+                        <option value="">-- Selecciona --</option>
+                    </select>
+
+                    <label for="nivel-select">Nivel:</label>
+                    <select id="nivel-select">
+                        <option value="basico">Básico</option>
+                        <option value="intermedio">Intermedio</option>
+                        <option value="avanzado">Avanzado</option>
+                    </select>
+                </div>
+
+                <!-- Área del caso clínico -->
+                <div id="caso-actual" class="caso-actual">
+                    <p class="placeholder">Selecciona una especialidad para comenzar</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Plataforma Educativa Médica. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ===================== ARCHIVOS JS ===================== -->
+    <script src="js/navigation.js"></script>
+    <script src="js/casos-clinicos.js"></script>
+</body>
+</html>
+

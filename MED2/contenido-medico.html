@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contenido Médico - Plataforma Educativa Médica</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ===================== HEADER / NAVEGACIÓN ===================== -->
+    <header>
+        <div class="container">
+            <h1>🏥 Plataforma Educativa Médica</h1>
+
+            <!-- Menú principal de navegación -->
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="casos-clinicos.html">Casos Clínicos</a></li>
+                    <li><a href="contenido-medico.html">Contenido Médico</a></li>
+                    <li><a href="chatbot.html">Chatbot Médico</a></li>
+                    <li><a href="examenes.html">Exámenes</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+    <main class="container">
+        <!-- Breadcrumb / Indicador de ubicación -->
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span class="breadcrumb-separator">›</span>
+            <span class="breadcrumb-current">Contenido Médico</span>
+        </div>
+
+        <section id="contenido-medico" class="module active">
+            <h2>📚 Contenido Médico Visual</h2>
+            <p class="subtitle">Aprende con tarjetas interactivas que incluyen teoría e imágenes</p>
+
+            <div class="contenido-container">
+                <!-- Tarjetas de temas con imágenes y teoría -->
+                <div class="temas-cards-grid" id="temas-cards-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Plataforma Educativa Médica. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ===================== ARCHIVOS JS ===================== -->
+    <script src="js/navigation.js"></script>
+    <script src="js/contenido-medico.js"></script>
+</body>
+</html>
+
